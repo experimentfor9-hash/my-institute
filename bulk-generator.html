@@ -263,7 +263,7 @@
                 offset = 1;
             }
 
-            // AUTO-DUPLICATE REMOVER LOGIC
+            // AUTO-DUPLICATE REMOVER LOGIC (ON)
             let processedTrainees = new Set();
 
             for (let i = 1; i < rows.length; i++) {
@@ -281,19 +281,24 @@
                 // Magic Duplicate Check: Combines Name + Father's Name
                 let uniqueKey = (name + "|" + father).toLowerCase().trim();
                 if (processedTrainees.has(uniqueKey)) {
-                    continue; 
+                    continue; // Skip duplicate entries
                 }
                 processedTrainees.add(uniqueKey);
 
                 const trade = cols[offset + 3] ? cols[offset + 3].trim() : '';
                 const shiftUnit = cols[offset + 4] ? cols[offset + 4].trim() : '';
-                const dob = cols[offset + 5] ? cols[offset + 5].trim() : '';
+                
+                let dob = cols[offset + 5] ? cols[offset + 5].trim() : '';
+                if(dob.includes(" 00:00:00")) {
+                    dob = dob.replace(" 00:00:00", "");
+                }
+
                 const bloodGroup = cols[offset + 6] ? cols[offset + 6].trim() : '';
                 
                 // FIX: Actual Aadhaar Number rendering
                 let aadhar = cols[offset + 7] ? cols[offset + 7].trim() : '';
                 if(aadhar !== '' && !isNaN(aadhar.replace(/\s/g, ''))) {
-                   // Ensure it looks like a number
+                   // Clean up formatting if needed
                 }
 
                 const mobile = cols[offset + 9] ? cols[offset + 9].trim() : '';
@@ -364,7 +369,7 @@
                             <div class="back-footer">
                                 If found, please return to: (यदि यह कार्ड मिले तो कृपया यहाँ लौटाएं:)<br>
                                 Deputy Director, Govt. ITI Churu, Rajasthan - 331001<br>
-                                Phone / फोन : 01562-253280
+                                Phone / फोन : 01562-250001
                             </div>
                         </div>
                     </div>
