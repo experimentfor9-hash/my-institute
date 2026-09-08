@@ -54,8 +54,8 @@
             width: 15.5mm; 
             height: 19.5mm; 
             border: 1px solid #0b3b84; 
-            object-fit: cover; /* Ensures image fills the box without distorting */
-            object-position: top center; /* Focuses on the top part (face) of long images */
+            object-fit: cover; 
+            object-position: top center; 
             border-radius: 0.5mm;
             background-color: #f8fafc;
         }
@@ -118,7 +118,7 @@
         </div>
 
         <div class="instructions">
-            <strong>निर्देश:</strong> आपकी Google Sheet का लिंक पहले से ही नीचे डाला हुआ है। बस <strong>"Generate All Cards"</strong> बटन पर क्लिक करें। (डुप्लीकेट डेटा अपने आप हट जाएगा!)
+            <strong>निर्देश:</strong> आपकी Google Sheet का लिंक पहले से ही नीचे डाला हुआ है। बस <strong>"Generate All Cards"</strong> बटन पर क्लिक करें। (फोटो का नाम बदलने की कोई जरूरत नहीं, सीधा शीट से फोटो आएगी!)
         </div>
 
         <div class="input-group">
@@ -135,7 +135,6 @@
     <div id="bulkCardsContainer"></div>
 
     <script>
-        // Variables to hold local image URLs
         let sigUrl = "WhatsApp Image 2026-09-02 at 11.59.43 PM.jpeg";
         let leftLogoUrl = "2.jpg";
         let rightLogoUrl = "1.jpg";
@@ -170,7 +169,7 @@
             statusEl.style.color = color;
         }
 
-        // Method: Secure photo fetcher for Public Drive Folders
+        // MAGIC PHOTO FETCHER: Bypasses strict Google Drive restrictions
         function getDirectImageUrl(url) {
             if (!url || url.trim() === '') return 'https://via.placeholder.com/60x75/e2e8f0/94a3b8?text=PHOTO';
             
@@ -198,7 +197,7 @@
                 return;
             }
 
-            updateStatus("⏳ Fetching data & processing photos...", 'orange');
+            updateStatus("⏳ Fetching data & processing photos from Google Sheet...", 'orange');
 
             const idMatch = urlInput.match(/\/d\/([a-zA-Z0-9-_]+)/);
             const gidMatch = urlInput.match(/gid=([0-9]+)/);
@@ -281,7 +280,7 @@
                 // Magic Duplicate Check: Combines Name + Father's Name
                 let uniqueKey = (name + "|" + father).toLowerCase().trim();
                 if (processedTrainees.has(uniqueKey)) {
-                    continue; // Skip duplicate entries
+                    continue; 
                 }
                 processedTrainees.add(uniqueKey);
 
@@ -304,6 +303,7 @@
                 const mobile = cols[offset + 9] ? cols[offset + 9].trim() : '';
                 const address = cols[offset + 10] ? cols[offset + 10].trim() : '';
                 
+                // Fetch Photo URL directly from the Google Sheet
                 const rawPhotoUrl = cols[offset + 11] ? cols[offset + 11].trim() : '';
                 const finalPhotoSrc = getDirectImageUrl(rawPhotoUrl);
 
