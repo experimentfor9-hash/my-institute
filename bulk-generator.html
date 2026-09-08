@@ -34,7 +34,6 @@
         /* --- ID CARD SPECIFIC STYLES (CR80: 85.6mm x 54mm Landscape) --- */
         .id-card { width: 85.6mm; height: 54mm; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 2mm; box-sizing: border-box; position: relative; overflow: hidden; }
 
-        /* FRONT CARD: Top Header Bar */
         .header-main { background: #0b3b84; color: white; display: flex; justify-content: space-between; align-items: center; padding: 1.5mm 2mm; height: 12.5mm; box-sizing: border-box; }
         .side-logo { height: 8.5mm; width: 8.5mm; background: white; border-radius: 1mm; object-fit: contain; padding: 0.5mm; }
         .header-center { display: flex; align-items: center; justify-content: center; flex-grow: 1; flex-direction: column;}
@@ -45,17 +44,16 @@
         
         .header-sub { background: #1d4ed8; color: white; text-align: center; font-size: 5.5pt; font-weight: 700; padding: 0.8mm 0; border-bottom: 0.5mm solid #fbbf24; }
 
-        /* FRONT CARD: Body Layout */
         .card-body { display: flex; padding: 2.5mm 2mm; gap: 2.5mm; }
         
-        /* PHOTO FIX: Smart Passport Size Cropping */
+        /* PASSPORT SIZE SMART CROP */
         .photo-section { width: 18mm; display: flex; flex-direction: column; align-items: center; z-index: 2; }
         .photo-section img { 
             width: 15.5mm; 
             height: 19.5mm; 
             border: 1px solid #0b3b84; 
-            object-fit: cover; 
-            object-position: top center; 
+            object-fit: cover;
+            object-position: top center;
             border-radius: 0.5mm;
             background-color: #f8fafc;
         }
@@ -67,13 +65,11 @@
         .label { width: 44%; font-weight: 500; color: #1e293b; }
         .value { width: 56%; font-weight: 700; text-transform: uppercase; color: #0f172a;}
 
-        /* Deputy Director Signature */
         .principal-sig { position: absolute; bottom: 2mm; right: 2mm; text-align: center; width: 30mm; z-index: 1; }
         .sig-img { height: 7.5mm; width: auto; mix-blend-mode: multiply; margin: 0 auto 0.2mm auto; display: block; }
         .principal-name { font-size: 4pt; color: #0b3b84; font-weight: 700; margin-bottom: 0.5mm; line-height: 1.2; }
         .principal-line { border-top: 0.5px solid #000; font-size: 4pt; font-weight: 700; padding-top: 0.5mm; color: #000;}
 
-        /* --- BACK CARD STYLES --- */
         .back-body { padding: 3.5mm 3mm 12mm 3mm; font-size: 4.5pt; line-height: 1.5; color: #000; }
         .back-info strong { color: #0b3b84; }
         .instructions-block { margin-top: 2.5mm; }
@@ -83,7 +79,6 @@
         
         .back-footer { position: absolute; bottom: 0; left: 0; width: 100%; background: #0b3b84; color: white; text-align: center; padding: 1.5mm 2mm; font-size: 4.5pt; line-height: 1.4; box-sizing: border-box; }
 
-        /* --- PRINT SPECIFIC CSS --- */
         @media print {
             @page { size: A4 portrait; margin: 10mm; }
             body { padding: 0; margin: 0; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -93,6 +88,29 @@
             .id-card { border: 0.5px dashed #94a3b8; border-radius: 0; }
         }
     </style>
+    
+    <script>
+        // Multi-Server Image Fallback System
+        function fallbackImage(img) {
+            let id = img.getAttribute('data-id');
+            if (!id) {
+                img.src = 'https://via.placeholder.com/60x75/e2e8f0/94a3b8?text=PHOTO';
+                return;
+            }
+            
+            let attempts = parseInt(img.getAttribute('data-attempts') || '0');
+            
+            if (attempts === 0) {
+                img.setAttribute('data-attempts', '1');
+                img.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w400';
+            } else if (attempts === 1) {
+                img.setAttribute('data-attempts', '2');
+                img.src = 'https://drive.google.com/uc?export=view&id=' + id;
+            } else {
+                img.src = 'https://via.placeholder.com/60x75/e2e8f0/94a3b8?text=PHOTO';
+            }
+        }
+    </script>
 </head>
 <body>
 
@@ -118,7 +136,7 @@
         </div>
 
         <div class="instructions">
-            <strong>निर्देश:</strong> आपकी Google Sheet का लिंक पहले से ही नीचे डाला हुआ है। बस <strong>"Generate All Cards"</strong> बटन पर क्लिक करें। (फोटो का नाम बदलने की कोई जरूरत नहीं, सीधा शीट से फोटो आएगी!)
+            <strong>निर्देश:</strong> आपकी Google Sheet का लिंक पहले से ही नीचे डाला हुआ है। बस <strong>"Generate All Cards"</strong> बटन पर क्लिक करें। (डुप्लीकेट डेटा अपने आप हट जाएगा!)
         </div>
 
         <div class="input-group">
@@ -140,7 +158,6 @@
         let rightLogoUrl = "1.jpg";
         let globalCsvData = [];
 
-        // Handle Mobile Image Uploads
         document.getElementById('sigInput').addEventListener('change', function(e) {
             if(e.target.files[0]) {
                 sigUrl = URL.createObjectURL(e.target.files[0]);
@@ -169,25 +186,16 @@
             statusEl.style.color = color;
         }
 
-        // MAGIC PHOTO FETCHER: Bypasses strict Google Drive restrictions
-        function getDirectImageUrl(url) {
-            if (!url || url.trim() === '') return 'https://via.placeholder.com/60x75/e2e8f0/94a3b8?text=PHOTO';
-            
+        // Get File ID from URL
+        function getFileId(url) {
+            if (!url || url.trim() === '') return '';
             const driveRegex = /\/d\/(.*?)\//;
             const idRegex = /id=([^&]+)/;
-            let fileId = '';
-            
             if (url.includes('drive.google.com')) {
-                if (url.match(driveRegex)) {
-                    fileId = url.match(driveRegex)[1];
-                } else if (url.match(idRegex)) {
-                    fileId = url.match(idRegex)[1];
-                }
-                if (fileId) {
-                    return `https://drive.google.com/thumbnail?id=${fileId}&sz=w400`;
-                }
+                if (url.match(driveRegex)) return url.match(driveRegex)[1];
+                if (url.match(idRegex)) return url.match(idRegex)[1];
             }
-            return url.trim(); 
+            return ''; 
         }
 
         function fetchSheetData() {
@@ -197,7 +205,7 @@
                 return;
             }
 
-            updateStatus("⏳ Fetching data & processing photos from Google Sheet...", 'orange');
+            updateStatus("⏳ Fetching data & processing photos...", 'orange');
 
             const idMatch = urlInput.match(/\/d\/([a-zA-Z0-9-_]+)/);
             const gidMatch = urlInput.match(/gid=([0-9]+)/);
@@ -277,7 +285,7 @@
 
                 const father = cols[offset + 2] ? cols[offset + 2].trim() : '';
                 
-                // Magic Duplicate Check: Combines Name + Father's Name
+                // Magic Duplicate Check
                 let uniqueKey = (name + "|" + father).toLowerCase().trim();
                 if (processedTrainees.has(uniqueKey)) {
                     continue; 
@@ -293,19 +301,18 @@
                 }
 
                 const bloodGroup = cols[offset + 6] ? cols[offset + 6].trim() : '';
-                
-                // FIX: Actual Aadhaar Number rendering
-                let aadhar = cols[offset + 7] ? cols[offset + 7].trim() : '';
-                if(aadhar !== '' && !isNaN(aadhar.replace(/\s/g, ''))) {
-                   // Clean up formatting if needed
-                }
-
+                const aadhar = cols[offset + 7] ? cols[offset + 7].trim() : '';
                 const mobile = cols[offset + 9] ? cols[offset + 9].trim() : '';
                 const address = cols[offset + 10] ? cols[offset + 10].trim() : '';
                 
-                // Fetch Photo URL directly from the Google Sheet
+                // Smart Photo Logic
                 const rawPhotoUrl = cols[offset + 11] ? cols[offset + 11].trim() : '';
-                const finalPhotoSrc = getDirectImageUrl(rawPhotoUrl);
+                const fileId = getFileId(rawPhotoUrl);
+                
+                let initialPhotoSrc = 'https://via.placeholder.com/60x75/e2e8f0/94a3b8?text=PHOTO';
+                if (fileId) {
+                    initialPhotoSrc = `https://lh3.googleusercontent.com/d/${fileId}`;
+                }
 
                 const cardHTML = `
                     <div class="card-wrapper">
@@ -326,7 +333,7 @@
                             
                             <div class="card-body">
                                 <div class="photo-section">
-                                    <img src="${finalPhotoSrc}" onerror="this.src='https://via.placeholder.com/60x75/e2e8f0/94a3b8?text=PHOTO'">
+                                    <img src="${initialPhotoSrc}" data-id="${fileId}" data-attempts="0" onerror="fallbackImage(this)">
                                     <div class="app-no-box">App No:<br>${appNo}</div>
                                 </div>
                                 <div class="data-section">
