@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Govt ID Card Generator - Indian Classes Sikar</title>
-    
+
     <!-- Global CSS -->
     <link rel="stylesheet" href="style.css">
     <!-- Page Specific CSS -->
     <link rel="stylesheet" href="id-generator.css">
-    
+
     <!-- html2canvas and Fonts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -32,9 +32,9 @@
     <div id="mainContent">
         <div class="container section-padding" style="padding-top: 20px;">
             <div class="sec-title">
-                <span class="sec-badge">CR80 PVC PRINT FORMAT</span>
+                <span class="sec-badge">5.5 × 8.5 CM / 5.8 × 8.8 CM FORMAT</span>
                 <h2>Official <span>Digital ID Card</span></h2>
-                <p>PVC कार्ड प्रिंटर के लिए एकदम सटीक साइज़ (54mm × 86mm) और HD क्वालिटी।</p>
+                <p>PVC कार्ड प्रिंटर और CorelDRAW के लिए सटीक साइज़ (5.5 cm × 8.5 cm / 5.8 cm × 8.8 cm) और HD क्वालिटी।</p>
             </div>
 
             <div class="id-generator-container">
@@ -85,7 +85,7 @@
                         </div>
                         <div class="form-group">
                             <label>U.I.D. No (आधार संख्या)</label>
-                            <input type="text" id="inpUid" placeholder="aadhar number" oninput="updateField('inpUid', 'outUid')">
+                            <input type="text" id="inpUid" placeholder="aadhaar number" oninput="updateField('inpUid', 'outUid')">
                         </div>
                     </div>
 
@@ -99,7 +99,7 @@
                             <input type="text" id="inpAddress" placeholder="short address" oninput="updateField('inpAddress', 'outAddress')">
                         </div>
                     </div>
-                    
+
                     <div class="form-grid-2" style="margin-top: 15px; border-top: 1px solid #cbd5e1; padding-top: 15px;">
                         <div class="form-group">
                             <label style="color: #358ced;">Sign. Of Employee</label>
@@ -114,8 +114,17 @@
 
                 <!-- LIVE EXACT PREVIEW -->
                 <div class="id-preview-area">
+                    <!-- OUTPUT SIZE SELECTOR -->
+                    <div class="size-option-box">
+                        <label for="cardSizeMode">Output Size:</label>
+                        <select id="cardSizeMode">
+                            <option value="bleed" selected>5.8 cm × 8.8 cm (With 1.5mm Bleed / Cutting)</option>
+                            <option value="exact">5.5 cm × 8.5 cm (Exact Card Size)</option>
+                        </select>
+                    </div>
+
                     <div class="cards-layout">
-                        
+
                         <!-- 1. FRONT CARD -->
                         <div class="card-wrapper">
                             <div class="id-card-exact" id="idCardFront">
@@ -123,27 +132,27 @@
                                 <div class="id-header-bar">
                                     <img src="1.jpg" onerror="this.style.display='none'" class="header-logo-left" alt="ITI Logo">
                                     <img src="2.jpg" onerror="this.style.display='none'" class="header-logo-right" alt="DGT Logo">
-                                    
+
                                     <h4>राजस्थान<img src="RJ.jpg" onerror="this.style.display='none'" class="inline-ashoka" alt="Ashoka"> सरकार</h4>
                                     <p>कौशल नियोजन एवं उद्यमिता विभाग</p>
                                     <p>राजकीय औद्योगिक प्रशिक्षण संस्थान,चूरू(राज.)</p>
                                 </div>
-                                
+
                                 <div class="id-photo-block">
                                     <img id="outPhoto" src="https://via.placeholder.com/105x130/e2e8f0/94a3b8?text=PHOTO" alt="Staff">
                                 </div>
-                                
+
                                 <div class="id-data-block">
                                     <div class="data-row"><span class="data-label">Name</span><span class="data-colon">:</span><span class="data-value" id="outName">Employee Name</span></div>
                                     <div class="data-row"><span class="data-label">Father's Name</span><span class="data-colon">:</span><span class="data-value" id="outFather">Employee Father's Name</span></div>
                                     <div class="data-row"><span class="data-label">D.O.B.</span><span class="data-colon">:</span><span class="data-value" id="outDob">DOB</span></div>
                                     <div class="data-row"><span class="data-label">Designation</span><span class="data-colon">:</span><span class="data-value" id="outDesig">Post</span></div>
                                     <div class="data-row"><span class="data-label">EMPLOYEE ID</span><span class="data-colon">:</span><span class="data-value" id="outEmpId">Employee ID</span></div>
-                                    <div class="data-row"><span class="data-label">Mobile No</span><span class="data-colon">:</span><span class="data-value" id="outMobile">mobile number</span></div>
-                                    <div class="data-row"><span class="data-label">Blood Group</span><span class="data-colon">:</span><span class="data-value" id="outBlood">bolld group</span></div>
-                                    <div class="data-row"><span class="data-label">U.I.D. No</span><span class="data-colon">:</span><span class="data-value" id="outUid">adhar number</span></div>
-                                    <div class="data-row"><span class="data-label">PAN No</span><span class="data-colon">:</span><span class="data-value" id="outPan">if required</span></div>
-                                    <div class="data-row"><span class="data-label">Address</span><span class="data-colon">:</span><span class="data-value" id="outAddress">adress</span></div>
+                                    <div class="data-row"><span class="data-label">Mobile No</span><span class="data-colon">:</span><span class="data-value" id="outMobile">Mobile Number</span></div>
+                                    <div class="data-row"><span class="data-label">Blood Group</span><span class="data-colon">:</span><span class="data-value" id="outBlood">Blood Group</span></div>
+                                    <div class="data-row"><span class="data-label">U.I.D. No</span><span class="data-colon">:</span><span class="data-value" id="outUid">Aadhaar Number</span></div>
+                                    <div class="data-row"><span class="data-label">PAN No</span><span class="data-colon">:</span><span class="data-value" id="outPan">If Required</span></div>
+                                    <div class="data-row"><span class="data-label">Address</span><span class="data-colon">:</span><span class="data-value" id="outAddress">Address</span></div>
                                 </div>
 
                                 <!-- Signatures Base -->
@@ -155,7 +164,7 @@
                                         <div class="sig-line"></div>
                                         <div class="sig-title">हस्ताक्षर कर्मचारी</div>
                                     </div>
-                                    
+
                                     <div class="sig-box">
                                         <div class="sig-img-container">
                                             <img id="outPrinSign" src="" alt="Principal Signature">
@@ -202,182 +211,10 @@
     </div>
 
     <footer></footer>
-    
+
     <!-- Global and Local Scripts -->
     <script src="components.js"></script>
-    <script>
-        // --- SECURITY PIN LOGIC (PIN: 8877) ---
-        const ENCODED_PIN = "ODg3Nw=="; 
-
-        function checkPin() {
-            let enteredPin = document.getElementById("adminPin").value;
-            if(btoa(enteredPin) === ENCODED_PIN) {
-                document.getElementById("pinScreen").style.display = "none";
-                document.getElementById("mainContent").style.display = "block";
-            } else {
-                document.getElementById("pinError").style.display = "block";
-                document.getElementById("adminPin").value = ""; 
-            }
-        }
-
-        document.getElementById("adminPin").addEventListener("keypress", function(event) {
-            if (event.key === "Enter") {
-                event.preventDefault(); checkPin();
-            }
-        });
-
-        // --- ID GENERATOR LOGIC ---
-        function updateField(inputId, outputId) {
-            let value = document.getElementById(inputId).value;
-            if(value === "") {
-                if(inputId === 'inpName') value = "MUKESH KUMAR";
-                if(inputId === 'inpFather') value = "SHEONATH";
-                if(inputId === 'inpDesig') value = "JUNIOR INSTRUCTOR";
-                if(inputId === 'inpEmpId') value = "RJCR202612003377";
-                if(inputId === 'inpMobile') value = "9660608859";
-                if(inputId === 'inpBlood') value = "O+";
-                if(inputId === 'inpUid') value = "776005622091";
-                if(inputId === 'inpPan') value = "BYZPB1353D";
-                if(inputId === 'inpAddress') value = "WARD NO.02, CHURU";
-            }
-            document.getElementById(outputId).innerText = value;
-        }
-
-        function updateDate(inputId, outputId) {
-            let dVal = document.getElementById(inputId).value;
-            if(dVal) {
-                let p = dVal.split('-');
-                document.getElementById(outputId).innerText = `${p[2]}/${p[1]}/${p[0]}`;
-            } else {
-                document.getElementById(outputId).innerText = "23/06/1995";
-            }
-        }
-
-        document.getElementById('inpPhoto').addEventListener('change', function(e) {
-            const f = e.target.files[0];
-            if(f) {
-                const r = new FileReader();
-                r.onload = function(event) { document.getElementById('outPhoto').src = event.target.result; }
-                r.readAsDataURL(f);
-            }
-        });
-
-        document.getElementById('inpEmpSign').addEventListener('change', function(e) {
-            const f = e.target.files[0];
-            if(f) {
-                const r = new FileReader();
-                r.onload = function(event) {
-                    const img = document.getElementById('outEmpSign');
-                    img.src = event.target.result; img.style.display = 'block';
-                }
-                r.readAsDataURL(f);
-            }
-        });
-
-        document.getElementById('inpPrinSign').addEventListener('change', function(e) {
-            const f = e.target.files[0];
-            if(f) {
-                const r = new FileReader();
-                r.onload = function(event) {
-                    const img = document.getElementById('outPrinSign');
-                    img.src = event.target.result; img.style.display = 'block';
-                }
-                r.readAsDataURL(f);
-            }
-        });
-
-        // --- FULL-PROOF DUAL DOWNLOAD ENGINE ---
-        function downloadCard(elementId, side, btnElement) {
-            const originalText = btnElement.innerHTML;
-            const element = document.getElementById(elementId);
-            
-            btnElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Downloading...';
-            btnElement.style.opacity = '0.8';
-            btnElement.disabled = true;
-
-            html2canvas(element, { 
-                scale: 4, 
-                useCORS: true, 
-                backgroundColor: "#ffffff",
-                logging: false
-            }).then(canvas => {
-                let name = document.getElementById('inpName').value || "Employee";
-                const triggerLink = document.createElement('a');
-                triggerLink.download = `ID_Card_${name.replace(/ /g, "_")}_${side}.png`;
-                triggerLink.href = canvas.toDataURL('image/png');
-                triggerLink.click();
-                
-                btnElement.innerHTML = originalText;
-                btnElement.style.opacity = '1';
-                btnElement.disabled = false;
-            }).catch(error => {
-                alert("Download Failed! " + error.message);
-                btnElement.innerHTML = originalText;
-                btnElement.style.opacity = '1';
-                btnElement.disabled = false;
-            });
-        }
-
-        // --- PERFECT SIZE PRINT ENGINE (54mm x 86mm) ---
-        function printCard(elementId, btnElement) {
-            const originalText = btnElement.innerHTML;
-            const element = document.getElementById(elementId);
-            
-            btnElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing Print...';
-            btnElement.style.opacity = '0.8';
-            btnElement.disabled = true;
-
-            html2canvas(element, { 
-                scale: 4, // 4x for Ultra HD Print
-                useCORS: true, 
-                backgroundColor: "#ffffff",
-                logging: false
-            }).then(canvas => {
-                const imgData = canvas.toDataURL('image/png');
-                
-                const printWindow = window.open('', '_blank');
-                printWindow.document.write(`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>Print ID Card</title>
-                        <style>
-                            @page { 
-                                size: 54mm 86mm; /* Exact PVC Card Size */
-                                margin: 0; 
-                            }
-                            body { 
-                                margin: 0; display: flex; justify-content: center; align-items: center; 
-                                height: 100vh; background: #fff; 
-                            }
-                            img {
-                                width: 54mm; 
-                                height: 86mm; 
-                                object-fit: contain;
-                            }
-                            @media print {
-                                body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <img src="${imgData}" onload="setTimeout(() => { window.print(); window.close(); }, 500);" />
-                    </body>
-                    </html>
-                `);
-                printWindow.document.close();
-                
-                btnElement.innerHTML = originalText;
-                btnElement.style.opacity = '1';
-                btnElement.disabled = false;
-            }).catch(error => {
-                alert("Print Failed! " + error.message);
-                btnElement.innerHTML = originalText;
-                btnElement.style.opacity = '1';
-                btnElement.disabled = false;
-            });
-        }
-    </script>
+    <script src="id-generator.js"></script>
 
 </body>
 </html>
