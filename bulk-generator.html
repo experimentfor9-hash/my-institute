@@ -79,47 +79,14 @@
         
         .back-footer { position: absolute; bottom: 0; left: 0; width: 100%; background: #0b3b84; color: white; text-align: center; padding: 1.5mm 2mm; font-size: 4.5pt; line-height: 1.4; box-sizing: border-box; }
 
-        @media print {
-    @page {
-        size: A4 landscape;
-        margin: 6mm 5mm;
+    @media print {
+            @page { size: A4 Landscape; margin: 10mm; }
+            body { padding: 0; margin: 0; background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .controls { display: none !important; }
+            #bulkCardsContainer { display: grid; grid-template-columns: 2fr; row-gap: 2mm; justify-items: center; }
+            .card-wrapper { page-break-inside: avoid; gap: 0; padding: 0; box-shadow: none; }
+            .id-card { border: 0.5px dashed #94a3b8; border-radius: 0; }
     }
-    body {
-        padding: 0;
-        margin: 0;
-        background: white;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-    .controls {
-        display: none !important;
-    }
-    #bulkCardsContainer {
-        display: grid;
-        grid-template-columns: repeat(5, 55mm);
-        column-gap: 2.5mm;
-        row-gap: 6mm;
-        justify-content: center;
-        align-content: center;
-    }
-    .card-wrapper {
-        page-break-inside: avoid;
-        break-inside: avoid;
-        gap: 0;
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-    }
-    .id-card {
-        width: 55mm !important;
-        height: 85mm !important;
-        box-sizing: border-box;
-        border: 0.5px dashed #94a3b8;
-        border-radius: 0;
-    }
-        }
-        
-        
     </style>
     
     <script>
